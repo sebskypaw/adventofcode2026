@@ -27,6 +27,7 @@ our approach to todays problem was:
 1. iterate over each instruction of the input program.
 2. while the instruction is not equal to a point in the waypoints string increment distance, wrapping around the waypoint string with modulo of the waypoints string size.
 3. now you have the distance for a given program!
+
 then part 2 involved:
 1. create an array of counts of each waypoint.
 2. for each instruction of the input program, iterate over each character the waypoints string and when there is a match, increment the respective counter for that waypoint.
