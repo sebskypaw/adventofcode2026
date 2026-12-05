@@ -32,3 +32,17 @@ then part 2 involved:
 1. create an array of counts of each waypoint.
 2. for each instruction of the input program, iterate over each character the waypoints string and when there is a match, increment the respective counter for that waypoint.
 3. using a string of waypoint characters organized by distance greatest to least, repeat each waypoint by their count in the original program.
+
+## day 3
+> let's try to see the forest through the trees...
+
+our goal today is to find squares with trees from a grid of `.` (ground) and `#` (trees). we count the number of squares made up of trees in each corner, each tree being the same distance appart. in the 1st part all squares counted are parallel to each other, then in the 2nd part things take a *turn*... squares can be at any rotation! let's break down:
+
+1. find the total width of input (including newlines) by counting the first line. (all examples assume a square grid, so we can use the width for height as well)
+2. loop through the input array and continue to the next steps if a tree is found.
+3. calculate the x and y position of the first tree in the potential square.
+4. look ahead through the bottom right quadrant relative to the previous tree, keeping track of the x and y position. 
+5. and if another tree is found, calculate the difference in x and y positions (dx, dy) between the two trees.
+6. continue looking for other trees in the lower right quadrant (go back to step 4) if the x position of the first tree is less than the distance of the difference in y cordinates to prevent looping back to the previous line.
+7. check the other two corners for trees by subtracting dy and adding dx from both the 1st and 2nd tree positions, in essence rotating the distance between the 1st and 2nd corner to check the 3rd and 4th corners.
+8. if the 3rd and 4th corners are trees, we've found a square and can increment the count!
